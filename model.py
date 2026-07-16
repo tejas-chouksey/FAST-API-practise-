@@ -1,4 +1,4 @@
-from pydantic import BaseModel , Field , field_validator , model_validator
+from pydantic import BaseModel , Field, computed_field , field_validator , model_validator
 from typing import Optional
 from fastapi import FastAPI
 import json
@@ -28,11 +28,14 @@ class products(BaseModel):  # class in which basemodel is use is calles pydantic
     @classmethod
     def validate_product(cls, values):
         return values
+    
+obj = products(id = 1, name = "mobile phone", price = 1000, category = "electronics", is_available = True, description = "This is a mobile phone")
 
-@app.post('/create')
-def create(data: products):
-    with open("data.json", "w") as f:
-        json.dump(data.dict(),f)
+# packing of data in jason format
+
+print(obj.model_dump())  # model_dump => Inside of python
+print(obj.model_dump_json())  # model_dump_json => Output/Website
+
 
 
 
